@@ -26,7 +26,10 @@ int main(int argc,char**argv){bool en=argc>1&&std::string(argv[1])=="--english";
  Text(g,en?L"Batteries · Weather · Air quality":L"Батареи · Погода · Качество воздуха",RectF(57,320,560,38),22,Color(255,81,95,115));
  Text(g,en?L"Taskbar and lock screen widgets":L"Панель задач и экран блокировки",RectF(57,359,560,34),20,Color(255,81,95,115));
  Box(g,RectF(50,424,548,89),Color(255,255,255,255),20);
- Image bar(L"docs/screenshots/taskbar.png");ImagePart(g,bar,RectF(67,440,514,57),RectF(0,0,498,55),12);
+ Image bar(L"docs/screenshots/taskbar.png");
+ // Preserve the complete rounded preview instead of cropping to the old screenshot's dimensions.
+ float barWidth=514.f,barHeight=barWidth*bar.GetHeight()/bar.GetWidth();
+ ImagePart(g,bar,RectF(67,468.5f-barHeight/2,barWidth,barHeight),RectF(0,0,(float)bar.GetWidth(),(float)bar.GetHeight()));
  Box(g,RectF(57,552,130,31),Color(255,229,238,251),15);Text(g,L"Windows 10/11",RectF(70,557,120,23),15,Color(255,36,86,138));
  Box(g,RectF(199,552,120,31),Color(255,229,238,251),15);Text(g,en?L"13 languages":L"13 языков",RectF(209,557,110,23),15,Color(255,36,86,138));
  Text(g,L"by unioneon",RectF(417,558,180,24),16,Color(255,112,126,143));
