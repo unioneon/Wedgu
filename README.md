@@ -2,12 +2,12 @@
 
 <img src="docs/social-preview.png" alt="Wedgu — batteries, weather and air quality beside your Windows clock" width="100%">
 
-[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](https://github.com/unioneon/Wedgu/releases/tag/v1.1.2)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](https://github.com/unioneon/Wedgu/releases/tag/v1.1.3)
 ![13 languages](https://img.shields.io/badge/languages-13-64748B)
 ![Native C++](https://img.shields.io/badge/native-C%2B%2B17%20%2F%20Win32-334155)
 [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-2D8C5A)](LICENSE)
 
-[**Download installer**](https://github.com/unioneon/Wedgu/releases/download/v1.1.2/Wedgu-Setup-1.1.2.exe) · [**Portable ZIP**](https://github.com/unioneon/Wedgu/releases/download/v1.1.2/Wedgu-1.1.2-windows-x64-portable.zip) · [Release notes](https://github.com/unioneon/Wedgu/releases/tag/v1.1.2) · [Русский](docs/README.ru.md)
+[**Download installer**](https://github.com/unioneon/Wedgu/releases/download/v1.1.3/Wedgu-Setup-1.1.3.exe) · [**Portable ZIP**](https://github.com/unioneon/Wedgu/releases/download/v1.1.3/Wedgu-1.1.3-windows-x64-portable.zip) · [Release notes](https://github.com/unioneon/Wedgu/releases/tag/v1.1.3) · [Русский](docs/README.ru.md)
 
 </div>
 
@@ -61,7 +61,7 @@ Built as a small native Windows application, with outline icons, a live appearan
 
 ## Get started
 
-1. Download the [installer](https://github.com/unioneon/Wedgu/releases/download/v1.1.2/Wedgu-Setup-1.1.2.exe), or extract the complete [portable ZIP](https://github.com/unioneon/Wedgu/releases/download/v1.1.2/Wedgu-1.1.2-windows-x64-portable.zip) and run `Wedgu.exe`.
+1. Download the [installer](https://github.com/unioneon/Wedgu/releases/download/v1.1.3/Wedgu-Setup-1.1.3.exe), or extract the complete [portable ZIP](https://github.com/unioneon/Wedgu/releases/download/v1.1.3/Wedgu-1.1.3-windows-x64-portable.zip) and run `Wedgu.exe`.
 2. Right-click a widget or tray icon and open **Settings**. In **City & services**, search for your city or choose Windows location.
 3. Open-Meteo weather works without a key. For air quality, add your own [IQAir API key](https://dashboard.iqair.com/personal/api-keys).
 4. Choose the widgets, color and battery interval you want. Enable lock-screen display if desired, then click **Apply**.
@@ -74,9 +74,9 @@ Built as a small native Windows application, with outline icons, a live appearan
 
 | File | Purpose |
 |---|---|
-| `Wedgu-Setup-1.1.2.exe` | Windows x64 installer, Start menu shortcut and uninstaller. Per-user installation is supported. |
-| `Wedgu-1.1.2-windows-x64-portable.zip` | Run without installation; extract the entire archive. |
-| `Wedgu-1.1.2-source.zip` | Matching application source, resources and build instructions. |
+| `Wedgu-Setup-1.1.3.exe` | Windows x64 installer, Start menu shortcut and uninstaller. Per-user installation is supported. |
+| `Wedgu-1.1.3-windows-x64-portable.zip` | Run without installation; extract the entire archive. |
+| `Wedgu-1.1.3-source.zip` | Matching application source, resources and build instructions. |
 | `headsetcontrol-4.3.0.tar.gz` | Corresponding source for the bundled headset helper. |
 | `SHA256SUMS.txt` | SHA-256 checksums for the release assets. |
 
@@ -103,7 +103,7 @@ See the [changelog](CHANGELOG.md), [technical notes](LOCAL-CHANGES.md) and [arch
 
 ## Supported devices
 
-**Device-update preview:** the Windows driver set has been synchronized with the original project's 2026-12-05 snapshot. See the [full device and connection catalogue](docs/SUPPORTED-DEVICES.md), including exact receiver IDs, firmware requirements and upstream verification notes. This expanded list applies to the preview/current source; the stable **v1.1.2** download predates this update.
+**Version 1.1.3:** the Windows driver set has been synchronized with the original project's 2026-12-05 snapshot. See the [full device and connection catalogue](docs/SUPPORTED-DEVICES.md), including exact receiver IDs, firmware requirements and upstream verification notes. The expanded list is included in the current 1.1.3 installer and portable packages.
 
 This includes the dedicated ATK/VXE NK and Zero mouse drivers, ATK keyboards and headsets, expanded Logitech/Razer/HyperX/SteelSeries support, and additional mouse, keyboard, controller and Bluetooth audio drivers. The existing Wedgu interface and environment widgets are retained.
 
@@ -125,7 +125,7 @@ AK980 support includes the known 33-byte SONiX receiver protocol and a separate 
 
 **AJAZZ limitation:** the tested `0C45:FDFD` receiver does not supply a usable numeric percentage. The tested USB unit returns an `FF` marker, displayed as `USB`, not an invented 100%. Use Bluetooth for a percentage on that unit; other firmware revisions are unverified. Sleeping Lofree devices may need a keypress and refresh.
 
-Windows policies may restrict location access and lock-screen wallpaper changes. The custom AQI icons change at **0–50 / 51–70 / 71+**; these are visual cues, not official IQAir health categories.
+Windows policies may restrict location access and lock-screen wallpaper changes. The custom AQI icons change at **0–50 / 51–100 / 101+**; these are visual cues, not official IQAir health categories.
 
 Open-Meteo's free public endpoint is intended for non-commercial use. Commercial deployments must follow the provider's current terms and use a suitable plan. IQAir and optional AccuWeather access depend on the user's credentials, plan and provider limits. Weather attribution: **Open-Meteo, CC BY 4.0**. City search: **GeoNames / Open-Meteo**.
 

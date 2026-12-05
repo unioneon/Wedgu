@@ -29,6 +29,7 @@ if (Test-Path -LiteralPath $absolute) {Remove-Item -LiteralPath $absolute -Recur
 New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item -LiteralPath "$root\Wedgu.exe",$hscExe,"$PSScriptRoot\README.txt","$PSScriptRoot\THIRD_PARTY_NOTICES.txt","$root\vendor\json-LICENSE.txt" -Destination $stage
 Copy-Item -LiteralPath "$root\LICENSE" -Destination "$stage\LICENSE.txt"
+Copy-Item -LiteralPath "$root\docs\SUPPORTED-DEVICES.md","$root\docs\FERLOOM-DEVICE-COMPARISON.md" -Destination $stage
 Compress-Archive -Path "$stage\*" -DestinationPath "$out\Wedgu-$Version-windows-x64-portable.zip" -Force
 # Source allowlist deliberately excludes local profiles, registry exports, diagnostics and build output.
 $sourceStage=Join-Path $root 'build\release-source'

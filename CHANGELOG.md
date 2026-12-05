@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.3-preview — expanded Windows device drivers
+## 1.1.3 — device drivers and refreshed icons · 2026-12-06
 
 - Synchronize the complete Windows driver dispatch and 124 upstream driver compilation units from krisgfx9/BatteryHub commit 73c0b83f64c38c95152cba1918a650795187b9e2 (2026-12-05).
 - Add dedicated ATK/VXE NearLink, Zero and 8K Nano paths, ATK keyboards/headsets, and the upstream mouse, keyboard, controller and Bluetooth audio integrations.
@@ -8,6 +8,11 @@
 - Publish the complete upstream compatibility catalogue with its firmware/connection restrictions; preserve the distinction between upstream reports, local tests and unconfirmed hardware.
 - Add 58 upstream driver/protocol regression targets and run them in CI.
 - Port eight additional ferloom families: ATK N9 V2, MCHOSE X9, Logitech G321, Bloody wireless mice, AW610M, Cloud Flight 2, Beoplay Portal PC/PS and Baseus Eli 10i Fit. Add protocol/descriptor regression fixtures and Baseus WinRT buffer/callback tests. Physical-device verification remains pending.
+- Replace all 16 weather and three AQI icons with the approved Z8 artwork, preserving the full 26×26 viewBox, 1.5px rounded strokes and theme/custom colors across taskbar and lock-screen widgets.
+- Update AQI icon boundaries to 0–50 / 51–100 / 101+; show a dash for unavailable data instead of a positive AQI icon.
+- Map Open-Meteo nighttime snow and snow showers to the dedicated night-snow icon; retain separate provider-code translation.
+- Validate the 44 internal weather codes and all AQI/missing-data states at five DPI scales, provider boundaries and display behavior. The complete suite contains 71 test groups.
+- Ship Windows x64 installer, portable ZIP, matching source and SHA-256 checksums. Existing local settings and encrypted provider keys are retained on upgrade.
 - CIDOO QK75 and GSP 670 remain unconfirmed experiments; this update does not claim those radio battery problems are fixed.
 
 

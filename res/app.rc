@@ -15,8 +15,8 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "Wedgu"
       VALUE "ProductName", "Wedgu"
-      VALUE "FileVersion", "1.1.3-preview"
-      VALUE "ProductVersion", "1.1.3-preview"
+      VALUE "FileVersion", "1.1.3"
+      VALUE "ProductVersion", "1.1.3"
       VALUE "OriginalFilename", "Wedgu.exe"
     END
   END

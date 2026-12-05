@@ -4,7 +4,7 @@
 ; Build with installer\build-installer.ps1 (or: ISCC /DAppVersion=1.2.3 installer\Wedgu.iss).
 
 #ifndef AppVersion
-  #define AppVersion "1.1.1"
+  #define AppVersion "1.1.3"
 #endif
 #define Root ".."
 
@@ -44,6 +44,8 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "autostart"; Description: "Start Wedgu when I sign in to Windows"
 
 [Files]
+Source: "{#Root}\docs\SUPPORTED-DEVICES.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Root}\docs\FERLOOM-DEVICE-COMPARISON.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\Wedgu.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\third_party\headsetcontrol\headsetcontrol.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\vendor\json-LICENSE.txt"; DestDir: "{app}"; DestName: "json-LICENSE.txt"; Flags: ignoreversion

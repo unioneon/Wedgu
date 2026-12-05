@@ -179,12 +179,12 @@ Mask RenderMask(const std::wstring& s, HFONT font) {
     return m;
 }
 
-// Rasterize the supplied 24x24 SVGs at 4x for smooth edges.
+// Rasterize the entire supplied 26x26 viewport at 4x; preserve stroke and padding.
 Mask RenderSvg(const char* svg,int width) {
     using namespace Gdiplus;
     Mask m;m.w=m.h=width;m.a.resize((size_t)width*width);
     Bitmap bmp(width*4,width*4,PixelFormat32bppARGB);Graphics g(&bmp);
-    g.Clear(Color(0,0,0,0));g.SetSmoothingMode(SmoothingModeAntiAlias);g.ScaleTransform(width/6.f,width/6.f);
+    g.Clear(Color(0,0,0,0));g.SetSmoothingMode(SmoothingModeAntiAlias);g.ScaleTransform(width*4.f/26.f,width*4.f/26.f);
     GraphicsPath path;const char* p=svg;char cmd=0;float x=0,y=0,sx=0,sy=0;
     auto number=[&](){while(*p==' '||*p==',')++p;char* end=nullptr;float v=strtof(p,&end);p=end;return v;};
     while(*p){while(*p==' '||*p==',')++p;if(!*p)break;if((*p>='A'&&*p<='Z'))cmd=*p++;
@@ -199,7 +199,7 @@ Mask RenderSvg(const char* svg,int width) {
     for(int y0=0;y0<width;++y0)for(int x0=0;x0<width;++x0){unsigned a=0;for(int yy=0;yy<4;++yy)for(int xx=0;xx<4;++xx){Color c;bmp.GetPixel(x0*4+xx,y0*4+yy,&c);a+=c.GetA();}m.a[y0*width+x0]=(BYTE)(a/16);}
     return m;
 }
-Mask RenderAir(int index,int width){return RenderSvg(AirPaths[std::max(0,std::min(2,index))],width);}
+Mask RenderAir(int index,int width){return RenderSvg(index<0?z8icons::Path("unknown"):AirPaths[std::min(2,index)],width);}
 Mask RenderWeather(int code,int width){auto path=weathericons::Paths(code);return RenderSvg(path.c_str(),width);}
 
 struct Rgb { int r, g, b; };
@@ -244,6 +244,7 @@ std::vector<Piece> Layout(int& width,const std::vector<WidgetItem>& items,int dp
         const auto& it = items[i];
         int a = it.dim ? 120 : 255;
         Rgb tc = it.low ? red : fg;
+        if((it.type==WidgetType::Air||it.type==WidgetType::Weather)&&it.condition<0){out.push_back({RenderMask(L"—",text),fg,a,i+1<items.size()?px(14):0});continue;}
         if(it.type==WidgetType::Date){out.push_back({RenderMask(it.text,text),fg,a,i+1<items.size()?px(14):0});continue;}
         Mask icon = it.type==WidgetType::Air ? RenderAir(it.condition,px(18)) :
                     it.type==WidgetType::Weather ? RenderWeather(it.condition,px(20)) :

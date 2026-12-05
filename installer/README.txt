@@ -1,4 +1,4 @@
-Wedgu 1.1.1 — Windows 10/11 x64
+Wedgu 1.1.3 — Windows 10/11 x64
 
 Run Wedgu.exe. Right-click a widget or the tray icon to open the menu.
 Open Settings > About to choose a language. System language is the default;
@@ -37,3 +37,11 @@ Author: https://github.com/unioneon/
 Project: https://github.com/unioneon/Wedgu
 Original: https://github.com/krisgfx9/Wireless-Device-Battery-Monitor
 License: GPL-3.0-or-later. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+
+Version 1.1.3 refreshes the upstream Windows driver set and adds eight
+ferloom driver families; see SUPPORTED-DEVICES.md for receiver/connection
+requirements and verification status. Physical-device testing of those eight
+ports is pending. CIDOO QK75 and GSP 670 radio reporting remain unconfirmed.
+
+Updated Z8 weather/AQI artwork uses the full 26x26 viewport. AQI icon ranges:
+0-50 / 51-100 / 101+. Missing data uses a dash; night snow has its own icon.

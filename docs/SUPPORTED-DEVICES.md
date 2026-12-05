@@ -1,6 +1,6 @@
-# Supported devices — driver update preview
+# Supported devices — Wedgu 1.1.3
 
-This catalogue applies to the **Wedgu device-update preview / current source**, not the older v1.1.2 binaries. The Windows driver set was synchronized with [BatteryHub by krisgfx9](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/blob/73c0b83f64c38c95152cba1918a650795187b9e2/README.md) at `73c0b83f64c38c95152cba1918a650795187b9e2` (2026-12-05). Original protocol contributors retain their credit and GPL notices.
+This catalogue applies to the **Wedgu 1.1.3 and current source**. The Windows driver set was synchronized with [BatteryHub by krisgfx9](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/blob/73c0b83f64c38c95152cba1918a650795187b9e2/README.md) at `73c0b83f64c38c95152cba1918a650795187b9e2` (2026-12-05). Original protocol contributors retain their credit and GPL notices.
 
 The table below is the upstream compatibility catalogue. **“Tested” describes upstream reports**, not independent Wedgu hardware verification. Exact model, receiver ID, firmware and connection restrictions still apply. Additional setup required by a row is not performed automatically by Wedgu. Linux-only support is not a Windows compatibility claim. Hardware-untested rows remain untested.
 
@@ -145,7 +145,7 @@ The application imports the upstream driver dispatch order while retaining Wedgu
 
 ## Additional devices found in the Rust implementation
 
-The separate [ferloom comparison](FERLOOM-DEVICE-COMPARISON.md) lists native drivers that are not present in this imported C++ snapshot. All eight families listed there are now implemented in this preview, with protocol/build tests but **without independent Wedgu hardware verification**. The comparison includes exact receiver IDs, original sources and BLE requirements.
+The separate [ferloom comparison](FERLOOM-DEVICE-COMPARISON.md) lists native drivers that are not present in this imported C++ snapshot. All eight families listed there are now implemented in version 1.1.3, with protocol/build tests but **without independent Wedgu hardware verification**. The comparison includes exact receiver IDs, original sources and BLE requirements.
 
 | Additional Windows port | Connection | Verification in Wedgu |
 |---|---|---|
@@ -157,3 +157,7 @@ The separate [ferloom comparison](FERLOOM-DEVICE-COMPARISON.md) lists native dri
 | HyperX Cloud Flight 2 | `03F0:0AC1`; passive receiver events | Parser fixtures; hardware pending |
 | Beoplay Portal PC/PS | `0CD4:1038` receiver / `0CD4:1036` cable, battery via BLE | Identity fixtures/build; hardware pending |
 | Baseus Eli 10i Fit | Bluetooth + custom BLE battery service | Component parser and WinRT ABI fixtures; hardware pending |
+
+## Weather and IQAir widgets
+
+Version 1.1.3 also updates 16 weather icons and three AQI icons from the approved Z8 export (2026-12-03). All icons preserve the full 26×26 viewport, rounded 1.5px strokes and the widget color. AQI icon ranges are 0–50 / 51–100 / 101+; unavailable data uses a dash. These are custom visual ranges, not official health categories. Open-Meteo WMO codes are translated separately from AccuWeather IDs, including nighttime snow.

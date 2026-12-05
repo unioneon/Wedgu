@@ -2,11 +2,11 @@
 
 <img src="cover.ru.png" alt="Wedgu — батареи, погода и качество воздуха рядом с часами" width="100%">
 
-[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](https://github.com/unioneon/Wedgu/releases/tag/v1.1.2)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](https://github.com/unioneon/Wedgu/releases/tag/v1.1.3)
 ![13 языков](https://img.shields.io/badge/языки-13-64748B)
 [![GPL-3.0-or-later](https://img.shields.io/badge/лицензия-GPL--3.0--or--later-2D8C5A)](../LICENSE)
 
-[**Скачать установщик**](https://github.com/unioneon/Wedgu/releases/download/v1.1.2/Wedgu-Setup-1.1.2.exe) · [**Portable ZIP**](https://github.com/unioneon/Wedgu/releases/download/v1.1.2/Wedgu-1.1.2-windows-x64-portable.zip) · [English](../README.md) · [Что нового](../CHANGELOG.md)
+[**Скачать установщик**](https://github.com/unioneon/Wedgu/releases/download/v1.1.3/Wedgu-Setup-1.1.3.exe) · [**Portable ZIP**](https://github.com/unioneon/Wedgu/releases/download/v1.1.3/Wedgu-1.1.3-windows-x64-portable.zip) · [English](../README.md) · [Что нового](../CHANGELOG.md)
 
 </div>
 
@@ -55,13 +55,13 @@ Wedgu — независимый форк [Wireless Device Battery Monitor](http
 - SF Pro Display используется, если уже установлен на компьютере. Шрифт не распространяется с программой; для дополнительных письменностей и при отсутствии SF Pro используются шрифты Windows.
 - Исправлено ложное состояние сна мыши после пропущенного ответа. Добавлены драйверные доработки Lofree Flow Lite84 и AJAZZ AK820 Pro.
 
-Пороговые иконки AQI: 0–50 — палец, 51–70 — смайлик, от 71 — рука. Это пользовательские визуальные обозначения, а не официальные категории здоровья IQAir.
+Пороговые иконки AQI: 0–50 — палец, 51–100 — смайлик, от 101 — рука. Это пользовательские визуальные обозначения, а не официальные категории здоровья IQAir.
 
 ## Установка
 
-- `Wedgu-Setup-1.1.2.exe`: установщик, ярлык в меню «Пуск», удаление через Windows. По умолчанию доступна установка для текущего пользователя.
-- `Wedgu-1.1.2-windows-x64-portable.zip`: распакуйте целиком и запустите `Wedgu.exe`. Оставьте `headsetcontrol.exe` рядом для поддерживаемых USB-наушников.
-- `Wedgu-1.1.2-source.zip`: соответствующие исходники приложения. Исходники HeadsetControl поставляются отдельным архивом.
+- `Wedgu-Setup-1.1.3.exe`: установщик, ярлык в меню «Пуск», удаление через Windows. По умолчанию доступна установка для текущего пользователя.
+- `Wedgu-1.1.3-windows-x64-portable.zip`: распакуйте целиком и запустите `Wedgu.exe`. Оставьте `headsetcontrol.exe` рядом для поддерживаемых USB-наушников.
+- `Wedgu-1.1.3-source.zip`: соответствующие исходники приложения. Исходники HeadsetControl поставляются отдельным архивом.
 - `SHA256SUMS.txt`: контрольные суммы файлов релиза.
 
 Portable запускается без установки, но настройки хранятся в профиле Windows и общие с установленной копией. Ключи сервисов шифруются Windows DPAPI. В дистрибутивах нет пользовательских ключей, координат профиля и персональных настроек.
@@ -113,8 +113,8 @@ make test
 
 Драйвер WLMouse добавлен [arsants](https://github.com/arsants) на основе GPL-драйвера оригинального проекта. Старый Beast X 4K (`A887` / `A888`) использует другой протокол и не поддерживается этим драйвером; остальные варианты WLMouse здесь на устройствах не проверялись.
 
-## Обновление поддержки устройств — тестовая сборка
+## Обновление поддержки устройств — 1.1.3
 
-Драйверы Windows обновлены по снимку оригинального проекта от 05.12.2026. [Полный список моделей, подключений и ограничений](SUPPORTED-DEVICES.md) относится к тестовой сборке и текущим исходникам. Стабильная версия 1.1.2 выпущена до этого обновления. Пометки о проверке устройств взяты из оригинала и не означают проверку каждого устройства на Wedgu.
+Драйверы Windows обновлены по снимку оригинального проекта от 05.12.2026. [Полный список моделей, подключений и ограничений](SUPPORTED-DEVICES.md) включён в установщик и portable версии 1.1.3. Пометки о проверке устройств взяты из оригинала и не означают проверку каждого устройства на Wedgu.
 
-Отдельно опубликовано [сравнение дополнительных драйверов Rust-версии ferloom](FERLOOM-DEVICE-COMPARISON.md); восемь найденных семейств перенесены в тестовую сборку: ATK N9 V2, MCHOSE X9, Logitech G321, Bloody, Alienware AW610M, HyperX Cloud Flight 2, Beoplay Portal PC/PS и Baseus Eli 10i Fit. Сборка и тесты протоколов проходят; проверка на физических устройствах ещё не проведена. Для двух последних требуется Bluetooth LE.
+Отдельно опубликовано [сравнение дополнительных драйверов Rust-версии ferloom](FERLOOM-DEVICE-COMPARISON.md); восемь найденных семейств включены в версию 1.1.3: ATK N9 V2, MCHOSE X9, Logitech G321, Bloody, Alienware AW610M, HyperX Cloud Flight 2, Beoplay Portal PC/PS и Baseus Eli 10i Fit. Сборка и тесты протоколов проходят; проверка на физических устройствах ещё не проведена. Для двух последних требуется Bluetooth LE.

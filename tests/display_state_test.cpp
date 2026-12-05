@@ -55,6 +55,8 @@ int main() {
     assert(StatusText(g_entries.at(mouse.key)) == L"USB");
     g_config.showAir=true;g_config.iqairKey.clear();g_environment.air.valid=true;g_environment.air.value=117;UpdateWidget();assert(rendered.size()==1);
     g_config.iqairKey=L"test-only-placeholder";UpdateWidget();assert(rendered.size()==2&&rendered.back().type==WidgetType::Air);
+    g_environment.air.valid=false;g_environment.air.icon=0;UpdateWidget();assert(rendered.back().condition==-1&&rendered.back().text==L"—");
+    g_environment.air.valid=true;
     g_config.iqairKey.clear();UpdateWidget();assert(rendered.size()==1);
     g_wantWidget=true;ShowDeviceMenu();assert(menuRows.front().command==ID_BACK&&menuRows.front().stayOpen);
     auto menuDevice=std::find_if(menuRows.begin(),menuRows.end(),[](const popup::Row&r){return r.command==ID_DEVICE_FIRST;});assert(menuDevice!=menuRows.end()&&menuDevice->checked&&menuDevice->stayOpen);

@@ -5,7 +5,7 @@ Compared snapshots:
 - Imported Windows C++ driver set: krisgfx9/Wireless-Device-Battery-Monitor, `73c0b83f64c38c95152cba1918a650795187b9e2`.
 - Audited Rust implementation: ferloom/Wireless-Device-Battery-Monitor, `01cc08f688ba1d47e506390b40caae3fba3f3d45`.
 
-These are **additional native protocol implementations in the Rust project**, absent from the imported C++ driver snapshot. All eight families below have now been **ported into the Wedgu 1.1.3 preview**. Protocol fixtures, descriptor gating and Windows builds are checked; **independent testing on these physical devices is still pending**. A generic Bluetooth or HeadsetControl fallback may already cover a model in another connection mode. A matching brand name does not imply that every receiver revision is supported. Hardware-test claims remain those of the respective upstream project.
+These are **additional native protocol implementations in the Rust project**, absent from the imported C++ driver snapshot. All eight families below have now been **ported into the Wedgu 1.1.3**. Protocol fixtures, descriptor gating and Windows builds are checked; **independent testing on these physical devices is still pending**. A generic Bluetooth or HeadsetControl fallback may already cover a model in another connection mode. A matching brand name does not imply that every receiver revision is supported. Hardware-test claims remain those of the respective upstream project.
 
 | Additional native driver / model | Connection / receiver | Rust source |
 |---|---|---|

@@ -403,7 +403,7 @@ void UpdateWidget() {
     if (tip.empty()) tip = L"Wedgu: "+i18n::T(L"No devices with battery info found");
     for(int index=0;index<2;++index){bool enabled=index==0?g_config.showWeather:(g_config.showAir&&!g_config.iqairKey.empty());const auto&r=index==0?g_environment.weather:g_environment.air;
         if(!enabled)continue;
-        WidgetItem item;item.type=index==0?WidgetType::Weather:WidgetType::Air;item.condition=r.icon;item.text=r.valid?std::to_wstring(r.value)+(index==0?L"°C":L""):L"—";item.dim=!r.valid||r.stale;items.push_back(item);tip+=L"\n"+i18n::Detail(r.detail)+(r.observed.empty()?L"":L"\n"+r.observed)+(r.stale?i18n::T(L" · сохранённое значение"):L"");
+        WidgetItem item;item.type=index==0?WidgetType::Weather:WidgetType::Air;item.condition=r.valid?r.icon:-1;item.text=r.valid?std::to_wstring(r.value)+(index==0?L"°C":L""):L"—";item.dim=!r.valid||r.stale;items.push_back(item);tip+=L"\n"+i18n::Detail(r.detail)+(r.observed.empty()?L"":L"\n"+r.observed)+(r.stale?i18n::T(L" · сохранённое значение"):L"");
     }
     if(g_config.showDate){WidgetItem date;date.type=WidgetType::Date;date.text=today;items.push_back(date);tip+=L"\n"+date.text;}
     g_lastDate=today;UpdateDateTray();
