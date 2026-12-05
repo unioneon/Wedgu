@@ -20,21 +20,20 @@ int main(int argc,char**argv){bool en=argc>1&&std::string(argv[1])=="--english";
  LinearGradientBrush bg(Point(0,0),Point(1280,640),Color(255,249,251,255),Color(255,226,240,252));g.Clear(Color(255,249,251,255));g.FillRectangle(&bg,-2,-2,1284,644);
  SolidBrush haze(Color(35,105,187,255));g.FillEllipse(&haze,870,-210,630,630);
  branding::DrawMark(g,RectF(54,43,68,47));Text(g,L"Wedgu",RectF(138,38,300,65),45,Color(255,27,34,47),FontStyleBold);
- Box(g,RectF(360,53,72,30),Color(255,232,239,249),15);Text(g,version,RectF(374,57,60,24),17,Color(255,40,101,159));
+ Box(g,RectF(1188,20,72,30),Color(255,232,239,249),15);Text(g,version,RectF(1206,24,52,24),17,Color(255,40,101,159));
  Text(g,en?L"Everything important.":L"Всё важное",RectF(54,168,560,64),47,Color(255,27,34,47),FontStyleBold);
  Text(g,en?L"Right by your clock.":L"рядом с часами.",RectF(54,224,580,68),47,Color(255,27,34,47),FontStyleBold);
- Text(g,en?L"Batteries · Weather · Air quality":L"Батареи · Погода · Качество воздуха",RectF(57,320,560,38),22,Color(255,81,95,115));
- Text(g,en?L"Taskbar and lock screen widgets":L"Панель задач и экран блокировки",RectF(57,359,560,34),20,Color(255,81,95,115));
+ Text(g,en?L"Batteries · Weather · Air quality":L"Батареи · Погода · Качество воздуха",RectF(54,320,560,38),22,Color(255,81,95,115));
+ Text(g,en?L"Taskbar and lock screen widgets":L"Панель задач и экран блокировки",RectF(54,359,560,34),20,Color(255,81,95,115));
  Image bar(L"docs/screenshots/taskbar.png");
  // Preserve the complete rounded preview instead of cropping to the old screenshot's dimensions.
  float barWidth=514.f,barHeight=barWidth*bar.GetHeight()/bar.GetWidth();
- ImagePart(g,bar,RectF(67,468.5f-barHeight/2,barWidth,barHeight),RectF(0,0,(float)bar.GetWidth(),(float)bar.GetHeight()));
- Box(g,RectF(57,552,130,31),Color(255,229,238,251),15);Text(g,L"Windows 10/11",RectF(70,557,120,23),15,Color(255,36,86,138));
- Box(g,RectF(199,552,120,31),Color(255,229,238,251),15);Text(g,en?L"13 languages":L"13 языков",RectF(209,557,110,23),15,Color(255,36,86,138));
- Text(g,L"by unioneon",RectF(417,558,180,24),16,Color(255,112,126,143));
+ ImagePart(g,bar,RectF(51,468.5f-barHeight/2,barWidth,barHeight),RectF(0,0,(float)bar.GetWidth(),(float)bar.GetHeight()));
+ Box(g,RectF(54,552,130,31),Color(255,229,238,251),15);Text(g,L"Windows 10/11",RectF(67,557,120,23),15,Color(255,36,86,138));
+ Box(g,RectF(196,552,120,31),Color(255,229,238,251),15);Text(g,en?L"13 languages":L"13 языков",RectF(206,557,110,23),15,Color(255,36,86,138));
  for(int i=14;i>0;--i)Box(g,RectF(643-i,77-i*.3f,574+i*2,485+i*2),Color((BYTE)(3),40,75,105),17+i);
  Image settings(L"docs/screenshots/widgets.png");ImagePart(g,settings,RectF(643,72,574,484.4f),RectF(0,0,(float)settings.GetWidth(),(float)settings.GetHeight()),15);
- Box(g,RectF(690,573,478,33),Color(255,255,255,255),16);Text(g,en?L"A Wireless Device Battery Monitor fork · GPL-3.0":L"Форк Wireless Device Battery Monitor · GPL-3.0",RectF(706,580,460,23),14,Color(255,95,111,131));
+ Text(g,en?L"A Wireless Device Battery Monitor fork · GPL-3.0":L"Форк Wireless Device Battery Monitor · GPL-3.0",RectF(54,602,560,23),12,Color(255,124,149,174));
  Bitmap final(1280,640,PixelFormat32bppARGB);{Graphics output(&final);output.SetInterpolationMode(InterpolationModeHighQualityBicubic);ImagePart(output,b,RectF(0,0,1280,640),RectF(0,0,2560,1280));}RoundedCorners(final,28);assert(final.Save(en?L"docs/social-preview.png":L"docs/cover.ru.png",&PNG,nullptr)==Ok);
  }
  GdiplusShutdown(token);return 0;}
