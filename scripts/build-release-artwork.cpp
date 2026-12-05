@@ -25,7 +25,6 @@ int main(int argc,char**argv){bool en=argc>1&&std::string(argv[1])=="--english";
  Text(g,en?L"Right by your clock.":L"рядом с часами.",RectF(54,224,580,68),47,Color(255,27,34,47),FontStyleBold);
  Text(g,en?L"Batteries · Weather · Air quality":L"Батареи · Погода · Качество воздуха",RectF(57,320,560,38),22,Color(255,81,95,115));
  Text(g,en?L"Taskbar and lock screen widgets":L"Панель задач и экран блокировки",RectF(57,359,560,34),20,Color(255,81,95,115));
- Box(g,RectF(50,424,548,89),Color(255,255,255,255),20);
  Image bar(L"docs/screenshots/taskbar.png");
  // Preserve the complete rounded preview instead of cropping to the old screenshot's dimensions.
  float barWidth=514.f,barHeight=barWidth*bar.GetHeight()/bar.GetWidth();
