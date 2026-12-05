@@ -279,6 +279,8 @@ std::wstring StatusText(const TrayEntry& e) {
     else if (s.percent >= 0) t = std::to_wstring(s.percent) + L"%";
     else if (e.lastPct >= 0) t = std::to_wstring(e.lastPct) + i18n::T(L"% (last known)");
     else t = i18n::T(L"unknown");
+    if (!s.detail.empty()) t += L" · " + s.detail;
+    if (!s.note.empty()) t += L" · " + s.note;
     if (s.charging) t += i18n::T(L", charging");
     if (s.asleep) t += i18n::T(L", asleep");
     return t;
@@ -594,6 +596,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             SetEvent(g_stopEvt);
             if (g_worker) WaitForSingleObject(g_worker, INFINITE);
             if(g_environmentWorker)WaitForSingleObject(g_environmentWorker,INFINITE);
+            ShutdownDevices();
             lockscreen::Stop();
             for(int i=0;i<2;++i){if(g_environmentAdded[i])TrayDelete(2+i);if(g_environmentIcons[i])DestroyIcon(g_environmentIcons[i]);}
             for (auto& [k, e] : g_entries) {

@@ -33,6 +33,10 @@ jobs:
         shell: msys2 {0}
         run: make test
 
+      - name: Test synchronized upstream device protocols
+        shell: msys2 {0}
+        run: make -f tests/upstream-drivers.mk upstream-driver-tests -j2
+
       - name: Install Inno Setup compiler
         shell: pwsh
         run: choco install innosetup --no-progress -y

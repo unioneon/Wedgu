@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.3-preview — expanded Windows device drivers
+
+- Synchronize the complete Windows driver dispatch and 124 upstream driver compilation units from krisgfx9/BatteryHub commit 73c0b83f64c38c95152cba1918a650795187b9e2 (2026-12-05).
+- Add dedicated ATK/VXE NearLink, Zero and 8K Nano paths, ATK keyboards/headsets, and the upstream mouse, keyboard, controller and Bluetooth audio integrations.
+- Update the shared HID backend, device metadata and Bluetooth deduplication. Preserve Wedgu's Lofree Flow Lite84, modern/wired AK980 and Beast X A882 paths, plus existing UI, weather/AQI/date and lock-screen behavior.
+- Publish the complete upstream compatibility catalogue with its firmware/connection restrictions; preserve the distinction between upstream reports, local tests and unconfirmed hardware.
+- Add 58 upstream driver/protocol regression targets and run them in CI.
+- Audit ferloom's Rust source separately; document additional native drivers without claiming they have been ported.
+- CIDOO QK75 and GSP 670 remain unconfirmed experiments; this update does not claim those radio battery problems are fixed.
+
+
 ## 1.1.2 — WLMouse Beast X · 2026-11-26
 
 - Integrated PR #1 by arsants: WLMouse feature-report battery queries, including the contributor-tested A882 1K receiver.

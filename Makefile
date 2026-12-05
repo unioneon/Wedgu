@@ -5,7 +5,7 @@ CXXFLAGS ?= -std=c++17 -Os -Wall -Wno-missing-field-initializers -ffunction-sect
             -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00
 LDFLAGS  ?= -municode -mwindows -static -s -Wl,--gc-sections
 NEWLIBS := -loleaut32 -lwinhttp -lcrypt32 -luuid -lshell32 -lshcore -lshlwapi -lgdiplus -lcomdlg32 -ldwmapi
-LIBS     := -lhid -lsetupapi -lcfgmgr32 -lole32 -lcomctl32 -lgdi32 -lruntimeobject $(NEWLIBS)
+LIBS     := -lws2_32 -lbcrypt -lversion -lbluetoothapis -lhid -lsetupapi -lcfgmgr32 -lole32 -lcomctl32 -lgdi32 -lruntimeobject $(NEWLIBS)
 
 SRC := $(wildcard src/*.cpp) $(wildcard src/drivers/*.cpp)
 OBJ := $(patsubst src/%.cpp,build/%.o,$(SRC)) build/app_res.o
@@ -45,5 +45,11 @@ test: build/app_res.o
 
 	$(CXX) $(CXXFLAGS) tests/wlmouse_driver_test.cpp src/drivers/wlmouse.cpp -o build/wlmouse_driver_test.exe
 	./build/wlmouse_driver_test.exe
+
+	$(CXX) $(CXXFLAGS) tests/cidoo_driver_test.cpp src/drivers/cidoo.cpp -o build/cidoo_driver_test.exe
+	./build/cidoo_driver_test.exe
+
+	$(CXX) $(CXXFLAGS) tests/sennheiser_driver_test.cpp src/drivers/sennheiser.cpp -o build/sennheiser_driver_test.exe
+	./build/sennheiser_driver_test.exe
 
 .PHONY: clean test

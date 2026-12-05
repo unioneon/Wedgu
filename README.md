@@ -101,6 +101,14 @@ Wedgu is an independent fork of **[Wireless Device Battery Monitor](https://gith
 
 See the [changelog](CHANGELOG.md), [technical notes](LOCAL-CHANGES.md) and [archived upstream README](UPSTREAM-README.md).
 
+## Supported devices
+
+**Device-update preview:** the Windows driver set has been synchronized with the original project's 2026-12-05 snapshot. See the [full device and connection catalogue](docs/SUPPORTED-DEVICES.md), including exact receiver IDs, firmware requirements and upstream verification notes. This expanded list applies to the preview/current source; the stable **v1.1.2** download predates this update.
+
+This includes the dedicated ATK/VXE NK and Zero mouse drivers, ATK keyboards and headsets, expanded Logitech/Razer/HyperX/SteelSeries support, and additional mouse, keyboard, controller and Bluetooth audio drivers. The existing Wedgu interface and environment widgets are retained.
+
+Also reviewed: [additional native device drivers in ferloom's Rust implementation](docs/FERLOOM-DEVICE-COMPARISON.md). Those separately listed drivers have not been ported into Wedgu.
+
 ## Hardware verification
 
 AK980 support includes the known 33-byte SONiX receiver protocol and a separate 65-byte vendor-info protocol for newer revisions. AK980 V2 over 2.4 GHz is user-confirmed; the newer protocol and USB paths are covered by automated tests but have not been hardware-confirmed in this project.

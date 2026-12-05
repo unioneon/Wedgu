@@ -19,6 +19,7 @@ namespace lockscreen {void Start(HWND,UINT){} void Update(const AppSettings&s,co
 namespace settingsui {void Show(HINSTANCE,HWND,UINT,const std::vector<WidgetItem>&,const std::wstring&){} void Update(const std::vector<WidgetItem>&,const std::wstring&){} void Close(){} bool Translate(MSG*){return false;}}
 namespace popup {void Show(HINSTANCE,HWND,const std::wstring&,const std::vector<Row>& rows){menuRows=rows;}}
 std::vector<DeviceStatus> PollAllDevices() { return {}; }
+void ShutdownDevices() {}
 std::wstring DumpHidCollections() { return {}; }
 
 int main() {

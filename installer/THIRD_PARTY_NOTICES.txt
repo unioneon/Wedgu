@@ -3,6 +3,8 @@ Wedgu includes software and data from the following projects.
 Wireless Device Battery Monitor, by krisgfx9 and contributors
 https://github.com/krisgfx9/Wireless-Device-Battery-Monitor
 Wedgu is an independent fork based on upstream v1.0.4.
+The device-update preview synchronizes Windows drivers from upstream commit
+73c0b83f64c38c95152cba1918a650795187b9e2 (2026-12-05), retaining Wedgu additions.
 License: GPL-3.0-or-later. Full license in LICENSE.txt.
 
 HeadsetControl 4.3.0 (headsetcontrol.exe), by Sapd and contributors
