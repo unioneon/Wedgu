@@ -52,4 +52,9 @@ test: build/app_res.o
 	$(CXX) $(CXXFLAGS) tests/sennheiser_driver_test.cpp src/drivers/sennheiser.cpp -o build/sennheiser_driver_test.exe
 	./build/sennheiser_driver_test.exe
 
+	$(CXX) $(CXXFLAGS) tests/ferloom_driver_test.cpp src/drivers/ferloom_hid.cpp -o build/ferloom_driver_test.exe
+	./build/ferloom_driver_test.exe
+	$(CXX) $(CXXFLAGS) tests/ferloom_gatt_test.cpp -Wl,--gc-sections -o build/ferloom_gatt_test.exe -lole32 -lruntimeobject -luuid -lws2_32 -lsetupapi
+	./build/ferloom_gatt_test.exe
+
 .PHONY: clean test

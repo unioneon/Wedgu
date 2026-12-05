@@ -10,7 +10,7 @@ Our tested AJAZZ AK820 Pro receiver still returns no usable radio percentage. CI
 
 ## Upstream device and connection catalogue
 
-Match your model, receiver VID:PID, connection mode and any firmware requirements to the table; `BatteryHub.exe --dump` shows the IDs. A brand name alone does not confirm support for every model. Hardware-test labels apply only to the stated devices and behaviors.
+Match your model, receiver VID:PID, connection mode and any firmware requirements to the table; `Wedgu.exe --dump` shows the IDs. A brand name alone does not confirm support for every model. Hardware-test labels apply only to the stated devices and behaviors.
 
 Redragon M602-KS battery percentage was verified on the 2.4 GHz receiver (`258A:002F`).
 
@@ -145,4 +145,15 @@ The application imports the upstream driver dispatch order while retaining Wedgu
 
 ## Additional devices found in the Rust implementation
 
-The separate [ferloom comparison](FERLOOM-DEVICE-COMPARISON.md) lists native drivers that are not present in this imported C++ snapshot. That is an audit of another project, **not additional implemented Wedgu support**.
+The separate [ferloom comparison](FERLOOM-DEVICE-COMPARISON.md) lists native drivers that are not present in this imported C++ snapshot. All eight families listed there are now implemented in this preview, with protocol/build tests but **without independent Wedgu hardware verification**. The comparison includes exact receiver IDs, original sources and BLE requirements.
+
+| Additional Windows port | Connection | Verification in Wedgu |
+|---|---|---|
+| ATK N9 V2 Ultimate / PRO / Ultra | `373B:1262`, `373B:12D4`, `373B:12D6`; 2.4 GHz | Protocol fixtures; hardware pending |
+| MCHOSE X9 | `3837:6045`; 2.4 GHz | Protocol fixtures; hardware pending |
+| Logitech G321 LIGHTSPEED | `046D:0B39`; 2.4 GHz | Protocol fixtures; hardware pending |
+| A4Tech Bloody wireless mice | Vendor `1956`, matching vendor HID collections | Protocol fixtures; hardware pending |
+| Alienware AW610M | `0461:4EC0` receiver / `0461:4E9D` cable | Protocol fixtures and cable precedence; hardware pending |
+| HyperX Cloud Flight 2 | `03F0:0AC1`; passive receiver events | Parser fixtures; hardware pending |
+| Beoplay Portal PC/PS | `0CD4:1038` receiver / `0CD4:1036` cable, battery via BLE | Identity fixtures/build; hardware pending |
+| Baseus Eli 10i Fit | Bluetooth + custom BLE battery service | Component parser and WinRT ABI fixtures; hardware pending |

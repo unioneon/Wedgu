@@ -6,6 +6,8 @@
 std::vector<DeviceStatus> PollAllDevices() {
     PollContext ctx;
     ctx.colls = EnumHid();
+    PollFerloomHid(ctx);
+    PollHyperXFlight2(ctx);
     PollSinowealthReceiver(ctx);
     PollGlorious(ctx);
     PollAula(ctx);       // before Kysona (shares the 3554 vendor id) and SONiX (shares 05AC:024F)
@@ -122,6 +124,7 @@ std::vector<DeviceStatus> PollAllDevices() {
     PollSennheiser(ctx); // separate, unverified GSP 670 experiment
     PollHeadsetControl(ctx);
     PollJblSpeaker(ctx);  // before the Bluetooth fallback, which skips devices already listed by name
+    PollFerloomBle(ctx);
     PollBluetooth(ctx);   // before the generic HID check: Windows' own level wins for the same device
     PollGenericHid(ctx);
     PollArmorX(ctx);  // claims 045E:0B12 so the Xbox fallback skips the dongle's fake "Full" (PR #145)
@@ -140,4 +143,4 @@ std::wstring DumpHidCollections() {
     return out;
 }
 
-void ShutdownDevices() { ShutdownAirPods(); }
+void ShutdownDevices() { ShutdownFlight2(); ShutdownFerloomBle(); ShutdownAirPods(); }

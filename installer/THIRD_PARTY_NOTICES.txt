@@ -43,3 +43,7 @@ WLMouse driver integration: arsants (https://github.com/arsants).
 Ported from notjiccu/wireless-device-battery-monitor snapshot
 79705baa15412ad1f96bd7c9d3798b5d981c0d2a, GPL-3.0-or-later.
 Protocol references and original authors are credited in src/drivers/wlmouse.cpp.
+
+Additional Windows battery protocol adaptations from ferloom/Wireless-Device-Battery-Monitor
+Snapshot: 01cc08f688ba1d47e506390b40caae3fba3f3d45 (GPL-3.0).
+Original source links and model-specific credits: docs/FERLOOM-DEVICE-COMPARISON.md.

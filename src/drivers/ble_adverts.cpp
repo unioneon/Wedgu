@@ -1,6 +1,7 @@
 // Shared BLE advertisement watcher: AirPods proximity messages and Fast Pair battery broadcasts.
 // See ble_adverts.h.
 #include "ble_adverts.h"
+#include "ferloom_ble.h"
 
 #include <eventtoken.h>
 #include <inspectable.h>
@@ -137,6 +138,7 @@ void OnReceived(IReceivedArgs* args) {
         UINT32 n = 0;
         const wchar_t* s = WindowsGetStringRawBuffer(local, &n);
         if (s && n && std::wstring(s, n).find(L"ARMOR-X") != std::wstring::npos) ArmorXOnAdvert(addr);
+        if (s && n) FerloomOnBleName(addr,std::wstring(s,n));
         WindowsDeleteString(local);
     }
 
@@ -153,6 +155,16 @@ void OnReceived(IReceivedArgs* args) {
                 AirPodsOnAdvert(addr, rssi, p, len);
             Release(buf);
             Release(md);
+        }
+    }
+    Release(mview);
+    if (SUCCEEDED(adv->GetManufacturerDataByCompanyId(0x0103, &mview)) && mview) {
+        UINT32 count=0;mview->get_Size(&count);
+        for(UINT32 i=0;i<count;++i){
+            IManufacturerData* md=nullptr;IBufferAbi* buf=nullptr;BYTE* p=nullptr;UINT32 len=0;
+            if(SUCCEEDED(mview->GetAt(i,&md))&&md&&SUCCEEDED(md->get_Data(&buf))&&Bytes(buf,p,len))
+                FerloomOnBleManufacturer(addr,0x0103,p,len);
+            Release(buf);Release(md);
         }
     }
     Release(mview);

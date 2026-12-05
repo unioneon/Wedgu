@@ -7,7 +7,7 @@
 - Update the shared HID backend, device metadata and Bluetooth deduplication. Preserve Wedgu's Lofree Flow Lite84, modern/wired AK980 and Beast X A882 paths, plus existing UI, weather/AQI/date and lock-screen behavior.
 - Publish the complete upstream compatibility catalogue with its firmware/connection restrictions; preserve the distinction between upstream reports, local tests and unconfirmed hardware.
 - Add 58 upstream driver/protocol regression targets and run them in CI.
-- Audit ferloom's Rust source separately; document additional native drivers without claiming they have been ported.
+- Port eight additional ferloom families: ATK N9 V2, MCHOSE X9, Logitech G321, Bloody wireless mice, AW610M, Cloud Flight 2, Beoplay Portal PC/PS and Baseus Eli 10i Fit. Add protocol/descriptor regression fixtures and Baseus WinRT buffer/callback tests. Physical-device verification remains pending.
 - CIDOO QK75 and GSP 670 remain unconfirmed experiments; this update does not claim those radio battery problems are fixed.
 
 

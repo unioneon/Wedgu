@@ -107,7 +107,7 @@ See the [changelog](CHANGELOG.md), [technical notes](LOCAL-CHANGES.md) and [arch
 
 This includes the dedicated ATK/VXE NK and Zero mouse drivers, ATK keyboards and headsets, expanded Logitech/Razer/HyperX/SteelSeries support, and additional mouse, keyboard, controller and Bluetooth audio drivers. The existing Wedgu interface and environment widgets are retained.
 
-Also reviewed: [additional native device drivers in ferloom's Rust implementation](docs/FERLOOM-DEVICE-COMPARISON.md). Those separately listed drivers have not been ported into Wedgu.
+Also ported: [eight additional driver families from ferloom](docs/FERLOOM-DEVICE-COMPARISON.md): ATK N9 V2, MCHOSE X9, Logitech G321, Bloody mice, Alienware AW610M, HyperX Cloud Flight 2, Beoplay Portal PC/PS and Baseus Eli 10i Fit. These Windows ports are build/protocol-tested; physical-device verification remains pending. See the linked connection requirements.
 
 ## Hardware verification
 

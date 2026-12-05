@@ -44,6 +44,9 @@
 #include <mutex>
 #include <string>
 #include <vector>
+#include <eventtoken.h>
+#include <atomic>
+#include <memory>
 
 // ---- minimal WinRT ABI declarations (MinGW's headers lack IBluetoothLEDevice3) ----
 // Interface ids and vtable order checked against Windows' own metadata (Windows.Devices.winmd) and the
@@ -140,6 +143,12 @@ struct IGattCharacteristicAbi : IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_PresentationFormats(IInspectable** v) = 0;
     virtual HRESULT STDMETHODCALLTYPE ReadValueAsync(IAsyncOp** op) = 0;
     virtual HRESULT STDMETHODCALLTYPE ReadValueWithCacheModeAsync(INT32 mode, IAsyncOp** op) = 0;
+    virtual HRESULT STDMETHODCALLTYPE WriteValueAsync(IInspectable* buf, IUnknown** op) = 0;
+    virtual HRESULT STDMETHODCALLTYPE WriteValueWithOptionAsync(IInspectable* buf, INT32 option, IUnknown** op) = 0;
+    virtual HRESULT STDMETHODCALLTYPE ReadClientCharacteristicConfigurationDescriptorAsync(IAsyncOp** op) = 0;
+    virtual HRESULT STDMETHODCALLTYPE WriteClientCharacteristicConfigurationDescriptorAsync(INT32 value, IUnknown** op) = 0;
+    virtual HRESULT STDMETHODCALLTYPE add_ValueChanged(IUnknown* handler, EventRegistrationToken* token) = 0;
+    virtual HRESULT STDMETHODCALLTYPE remove_ValueChanged(EventRegistrationToken token) = 0;
 };
 
 struct IBufferAbi : IInspectable {
@@ -523,4 +532,124 @@ void PollMarshall(PollContext& ctx) {
         s.graceSec = 600;
         ctx.out.push_back(s);
     }
+}
+// Custom GATT battery exchange for Baseus Eli 10i Fit. Only BA 02 / BA 27 are sent.
+// ABI order checked against Microsoft windows-rs GenericAttributeProfile metadata.
+namespace marshall_abi {
+struct IAsyncStatusOp : IInspectable {
+    virtual HRESULT STDMETHODCALLTYPE put_Completed(IUnknown*)=0;
+    virtual HRESULT STDMETHODCALLTYPE get_Completed(IUnknown**)=0;
+    virtual HRESULT STDMETHODCALLTYPE GetResults(INT32*)=0;
+};
+struct IGattChangedArgs : IInspectable {
+    virtual HRESULT STDMETHODCALLTYPE get_Value(IBufferAbi**)=0;
+    virtual HRESULT STDMETHODCALLTYPE get_Timestamp(INT64*)=0;
+};
+const GUID IID_BaseusChanged={0xc1f420f6,0x6292,0x5760,{0xa2,0xc9,0x9d,0xdf,0x98,0x68,0x3c,0xfc}};
+const GUID IID_Buffer={0x905a0fe0,0xbc53,0x11df,{0x8c,0x49,0,0x1e,0x4f,0xc6,0x86,0xda}};
+const GUID IID_Agile={0x94ea2b94,0xe9cc,0x49e0,{0xc0,0xff,0xee,0x64,0xca,0x8f,0x5b,0x90}};
+const GUID IID_Inspectable={0xaf86e2e0,0xb12d,0x4c6a,{0x9c,0x5a,0xd7,0xaa,0x65,0x10,0x1e,0x90}};
+struct BatteryBuffer final : IBufferAbi,IBufferByteAccessAbi {
+    std::atomic<ULONG> refs{1};std::vector<BYTE> bytes;
+    explicit BatteryBuffer(std::initializer_list<BYTE> b):bytes(b){}
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid,void** out)override{
+        *out=nullptr;
+        if(iid==IID_IUnknown||iid==IID_Inspectable||iid==IID_Buffer||iid==IID_Agile)*out=static_cast<IBufferAbi*>(this);
+        else if(iid==IID_BufferByteAccess)*out=static_cast<IBufferByteAccessAbi*>(this);
+        if(!*out)return E_NOINTERFACE;
+        AddRef();return S_OK;
+    }
+    ULONG STDMETHODCALLTYPE AddRef()override{return ++refs;}
+    ULONG STDMETHODCALLTYPE Release()override{auto n=--refs;if(!n)delete this;return n;}
+    HRESULT STDMETHODCALLTYPE GetIids(ULONG* n,IID** ids)override{*n=0;*ids=nullptr;return S_OK;}
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* s)override{*s=nullptr;return S_OK;}
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* t)override{*t=BaseTrust;return S_OK;}
+    HRESULT STDMETHODCALLTYPE get_Capacity(UINT32* n)override{*n=(UINT32)bytes.size();return S_OK;}
+    HRESULT STDMETHODCALLTYPE get_Length(UINT32* n)override{*n=(UINT32)bytes.size();return S_OK;}
+    HRESULT STDMETHODCALLTYPE put_Length(UINT32 n)override{return n==bytes.size()?S_OK:E_INVALIDARG;}
+    HRESULT STDMETHODCALLTYPE Buffer(BYTE** p)override{*p=bytes.data();return S_OK;}
+};
+struct BatteryFrames {std::mutex mutex;std::vector<std::vector<BYTE>> frames;};
+struct BatteryChanged final : IUnknown {
+    std::atomic<ULONG> refs{1};std::shared_ptr<BatteryFrames> sink;
+    explicit BatteryChanged(std::shared_ptr<BatteryFrames> s):sink(std::move(s)){}
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid,void** p)override{
+        *p=nullptr;if(iid!=IID_IUnknown&&iid!=IID_BaseusChanged&&iid!=IID_Agile)return E_NOINTERFACE;
+        *p=this;AddRef();return S_OK;
+    }
+    ULONG STDMETHODCALLTYPE AddRef()override{return ++refs;}
+    ULONG STDMETHODCALLTYPE Release()override{auto n=--refs;if(!n)delete this;return n;}
+    virtual HRESULT STDMETHODCALLTYPE Invoke(IInspectable*,IInspectable* args){
+        IBufferAbi* buf=nullptr;IBufferByteAccessAbi* access=nullptr;UINT32 n=0;BYTE* p=nullptr;
+        if(args&&SUCCEEDED(((IGattChangedArgs*)args)->get_Value(&buf))&&buf&&SUCCEEDED(buf->get_Length(&n))&&n<=256&&
+           SUCCEEDED(buf->QueryInterface(IID_BufferByteAccess,(void**)&access))&&access&&SUCCEEDED(access->Buffer(&p))&&p){
+            std::lock_guard<std::mutex> lock(sink->mutex);if(sink->frames.size()<128)sink->frames.emplace_back(p,p+n);
+        }
+        if(access)access->Release();
+        if(buf)buf->Release();
+        return S_OK;
+    }
+};
+}
+namespace {
+bool AwaitGattStatus(IUnknown* op,DWORD timeout=4000){
+    if(!op)return false;
+    marshall_abi::IAsyncInfoAbi* info=nullptr;INT32 state=0,result=-1;
+    if(SUCCEEDED(op->QueryInterface(marshall_abi::IID_AsyncInfo,(void**)&info))&&info){
+        auto end=GetTickCount64()+timeout;
+        while(SUCCEEDED(info->get_Status(&state))&&state==0&&GetTickCount64()<end)Sleep(20);
+        if(state==1)((marshall_abi::IAsyncStatusOp*)op)->GetResults(&result);else if(state==0)info->Cancel();
+        info->Release();
+    }
+    op->Release();return result==0;
+}
+std::vector<std::vector<BYTE>> ReadBaseusType(UINT64 address,INT32 type){
+    using namespace marshall_abi;
+    const GUID serviceId={0x53527aa4,0x29f7,0xae11,{0x4e,0x74,0x99,0x73,0x34,0x78,0x25,0x68}};
+    const GUID txId={0xee684b1a,0x1e9b,0xed3e,{0xee,0x55,0xf8,0x94,0x66,0x7e,0x92,0xac}};
+    const GUID rxId={0x654b749c,0xe37f,0xae1f,{0xeb,0xab,0x40,0xca,0x13,0x3e,0x36,0x90}};
+    HSTRING cls=nullptr;ILEDeviceStatics2* factory=nullptr;IAsyncOp* op=nullptr;
+    IInspectable *device=nullptr,*services=nullptr,*service=nullptr,*txList=nullptr,*rxList=nullptr,*tx=nullptr,*rx=nullptr;
+    ILEDevice3* dev3=nullptr;IGattDeviceService3Abi* svc3=nullptr;
+    auto sink=std::make_shared<BatteryFrames>();auto handler=new BatteryChanged(sink);
+    EventRegistrationToken token{};bool subscribed=false;IUnknown* statusOp=nullptr;
+    const wchar_t* name=L"Windows.Devices.Bluetooth.BluetoothLEDevice";
+    if(SUCCEEDED(WindowsCreateString(name,(UINT32)wcslen(name),&cls))){RoGetActivationFactory(cls,IID_LEDeviceStatics2,(void**)&factory);WindowsDeleteString(cls);}
+    if(factory&&SUCCEEDED(factory->FromBluetoothAddressWithTypeAsync(address,type,&op)))device=Await(op,4000);
+    op=nullptr;
+    if(device&&SUCCEEDED(device->QueryInterface(IID_LEDevice3,(void**)&dev3))&&dev3&&
+       SUCCEEDED(dev3->GetGattServicesForUuidWithCacheModeAsync(serviceId,1,&op)))services=Await(op,8000);
+    op=nullptr;
+    service=FirstItem(services);
+    if(service&&SUCCEEDED(service->QueryInterface(IID_GattDeviceService3,(void**)&svc3))&&svc3){
+        if(SUCCEEDED(svc3->GetCharacteristicsForUuidWithCacheModeAsync(txId,1,&op)))txList=Await(op,5000);
+        op=nullptr;
+        if(SUCCEEDED(svc3->GetCharacteristicsForUuidWithCacheModeAsync(rxId,1,&op)))rxList=Await(op,5000);
+        op=nullptr;
+        tx=FirstItem(txList);rx=FirstItem(rxList);
+    }
+    auto write=(IGattCharacteristicAbi*)tx;auto notify=(IGattCharacteristicAbi*)rx;
+    if(write&&notify&&SUCCEEDED(notify->add_ValueChanged(handler,&token))){
+        subscribed=true;UINT32 props=0;notify->get_CharacteristicProperties(&props);
+        INT32 mode=(props&16)?1:(props&32)?2:0;
+        if(mode&&SUCCEEDED(notify->WriteClientCharacteristicConfigurationDescriptorAsync(mode,&statusOp))&&AwaitGattStatus(statusOp)){
+            UINT32 can=0;write->get_CharacteristicProperties(&can);INT32 option=(can&4)&&!(can&8)?1:0;
+            for(BYTE command:{BYTE(2),BYTE(0x27)}){
+                auto buffer=new BatteryBuffer({0xBA,command});statusOp=nullptr;
+                bool sent=SUCCEEDED(write->WriteValueWithOptionAsync(static_cast<IBufferAbi*>(buffer),option,&statusOp))&&AwaitGattStatus(statusOp);
+                buffer->Release();if(!sent)break;
+            }
+            Sleep(2500);
+            statusOp=nullptr;if(SUCCEEDED(notify->WriteClientCharacteristicConfigurationDescriptorAsync(0,&statusOp)))AwaitGattStatus(statusOp);
+        }
+    }
+    if(subscribed)notify->remove_ValueChanged(token);
+    handler->Release();
+    Release(tx);Release(rx);Release(txList);Release(rxList);Release(svc3);CloseAndRelease(service);Release(services);
+    Release(dev3);CloseAndRelease(device);Release(factory);
+    std::lock_guard<std::mutex> lock(sink->mutex);return sink->frames;
+}
+}
+std::vector<std::vector<BYTE>> ReadBaseusLeFrames(UINT64 address){
+    auto frames=ReadBaseusType(address,0);if(frames.empty())frames=ReadBaseusType(address,1);return frames;
 }

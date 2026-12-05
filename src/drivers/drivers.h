@@ -200,3 +200,8 @@ void PollMaono(PollContext &ctx);
 void PollKeyboards(PollContext& ctx);
 void PollCidoo(PollContext& ctx);
 void PollSennheiser(PollContext& ctx);
+void PollFerloomHid(PollContext& ctx);
+void PollHyperXFlight2(PollContext& ctx);
+void ShutdownFlight2();
+void PollFerloomBle(PollContext& ctx);
+void ShutdownFerloomBle();
