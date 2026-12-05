@@ -26,7 +26,7 @@ Wedgu — независимый форк [Wireless Device Battery Monitor](http
 
 <img src="screenshots/menu.png" alt="Единое меню Wedgu" width="360">
 
-<img src="screenshots/taskbar.png" alt="Заряд устройств, погода, AQI и дата на панели задач" width="600">
+<img src="screenshots/taskbar.png" alt="Превью панели задач: заряд устройств, погода, AQI и дата; пример значений" width="600">
 
 </details>
 

@@ -47,9 +47,9 @@ Built as a small native Windows application, with outline icons, a live appearan
 
 </details>
 
-<p align="center"><img src="docs/screenshots/taskbar.png" alt="Real taskbar widgets showing mouse and keyboard batteries, weather, AQI and date" width="600"></p>
+<p align="center"><img src="docs/screenshots/taskbar.png" alt="Taskbar preview rendered by Wedgu: device batteries, weather, AQI and date" width="600"></p>
 
-*Actual application screenshots. Battery levels, weather, AQI and date reflect the time of capture.*
+*Settings screenshots show the actual application. The widget strip is rendered by Wedgu with example readings.*
 
 ## On your lock screen
 
